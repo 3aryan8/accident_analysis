@@ -1,0 +1,25 @@
+# Virtual Environments
+envrep/
+venv/
+.venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sensitive Data (CRITICAL!)
+# We ignore ALL raw and processed data, but force-allow the .gitkeep files
+# so the folder structure remains intact on GitHub.
+data/test/raw/**
+data/test/processed/**
+data/prod/**
+!data/**/.gitkeep
+
+# Jupyter Notebooks (optional, but good practice if you want to strip outputs)
+# *.ipynb
+
+# Environment variables
+.env
+
+notebooks/**
