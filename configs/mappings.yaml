@@ -1,4 +1,7 @@
-# Mappings for standardizing categorical columns
+# =========================================================
+# ETL Mappings
+# =========================================================
+
 sub_deptt_changes:
   "ENGG STAFF(CONST)": "ENGG STAFF (CONST)"
   "ENGG STAFF(GATEMAN)": "ENGG STAFF (GATEMAN)"
@@ -18,3 +21,64 @@ accident_type_changes:
   "CASUALTY INCIDENT": "CASUALTY"
   "MISCELLANEOUS INCIDENT": "MISCELLANEOUS ACCIDENT"
   "TRAIN WRECKING INCIDENT": "TRAIN WRECKING"
+
+
+# =========================================================
+# EDA Mappings
+# =========================================================
+
+location_normalization:
+  "PVT SIDING": "PRIVATE SIDING"
+  "PVC SIDING": "PRIVATE SIDING"
+  "AT GNC YARD": "YARD"
+  "YARD": "YARD"
+  "AT STATION": "STATION"
+  "MID SECTION": "MID SECTION"
+  "NULL": "UNKNOWN"
+  "NAN": "UNKNOWN"
+
+location_type:
+  "STATION": "STATION"
+  "AT STATION": "STATION"
+  "MID STATION": "STATION"
+  "MID SECTION": "MID SECTION"
+  "AT SECTION": "MID SECTION"
+  "YARD": "YARD"
+  "AT YARD": "YARD"
+  "AT GNC YARD": "YARD"
+  "SIDING": "SIDING"
+  "PRIVATE SIDING": "SIDING"
+  "PVT SIDING": "SIDING"
+  "PVC SIDING": "SIDING"
+
+responsibility:
+  "ENGG": "ENGINEERING"
+  "MECH": "MECHANICAL"
+  "ROLLING_STOCK": "MECHANICAL"
+  "ELECT": "ELECTRICAL"
+  "TRACTION": "ELECTRICAL"
+  "SIG_TEL": "SIGNAL & TELECOM"
+  "COML": "COMMERCIAL"
+  "TFC": "TRAFFIC"
+  "FORS": "EXTERNAL"
+  "COMB_STAFF": "SHARED RESPONSIBILITY"
+  "SABOTAGE": "SABOTAGE"
+  "COMB_FACTOR": "OTHER FACTORS"
+
+invalid_accident_types:
+  - "UNKNOWN"
+  - "NONE"
+  - "NAN"
+  - ""
+
+remove_categories:
+  - "Other Train Accident"
+  - "Indicative Accident"
+  - "Unusual Incident"
+  - "Other Incidents"
+  
+excluded_accident_categories:
+  - "OTHER TRAIN ACCIDENT"
+  - "INDICATIVE ACCIDENT"
+  - "UNUSUAL INCIDENT"
+  - "OTHER INCIDENTS"

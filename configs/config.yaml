@@ -8,11 +8,6 @@ modes:
     data_dir: "data/prod/"
 
 # Excel Processing Settings
-excel_processing:
-  start_year: 2011
-  end_year: 2025
-  data_file: "2006-2026.xlsx"
-
 paths:
   base_dir: "."
   raw_dir: "data"
