@@ -1,6 +1,27 @@
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 
+
+# =========================================================
+# Global EDA Plot Style
+# =========================================================
+
+try:
+    plt.style.use("seaborn-v0_8-whitegrid")
+except (OSError, ValueError):
+    plt.style.use("ggplot")
+
+plt.rcParams.update({
+    "font.size": 10,
+    "axes.labelsize": 11,
+    "axes.titlesize": 12,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
+    "figure.titlesize": 13,
+    "figure.dpi": 300
+})
 
 # =========================================================
 # Generic Cleaning
@@ -427,7 +448,7 @@ def add_bar_labels(
                 fontsize=fontsize
             )
 
-def finalize_axis (
+def finalize_axis(
     ax,
     title=None,
     xlabel=None,
@@ -438,55 +459,131 @@ def finalize_axis (
     ymax=None,
     xticks=None,
     yticks=None,
-    grid=True
+    grid=True,
+    xrotation=None,
+    x_padding=0,
+    y_zero=False,
+    y_padding=0,
+    y_nbins=6
 ):
-    """Apply consistent formatting to an EDA plot."""
+    """
+    Apply consistent publication-style formatting to an EDA plot.
+    """
+
+    # =====================================================
+    # Titles
+    # =====================================================
 
     if title:
         ax.set_title(
             title,
             fontsize=12,
-            fontweight="semibold"
+            fontweight="bold",
+            pad=8
         )
 
     if xlabel:
-        ax.set_xlabel(xlabel)
+        ax.set_xlabel(
+            xlabel,
+            fontsize=11,
+            fontweight="bold"
+        )
 
     if ylabel:
-        ax.set_ylabel(ylabel)
+        ax.set_ylabel(
+            ylabel,
+            fontsize=11,
+            fontweight="bold"
+        )
+    # =====================================================
+    # X-axis
+    # =====================================================
 
     if xmin is not None or xmax is not None:
+
+        if x_padding:
+            if xmin is not None:
+                xmin -= x_padding
+
+            if xmax is not None:
+                xmax += x_padding
+
         ax.set_xlim(
             left=xmin,
             right=xmax
         )
 
+    if xticks is not None:
+        ax.set_xticks(xticks)
+
+    if xrotation is not None:
+        ax.tick_params(
+            axis="x",
+            labelrotation=xrotation
+        )
+
+    # =====================================================
+    # Y-axis
+    # =====================================================
+
     if ymin is not None or ymax is not None:
+
+        if y_zero:
+            ymin = 0
+
+        if ymax is not None and y_padding:
+            ymax = ymax * (1 + y_padding)
+
         ax.set_ylim(
             bottom=ymin,
             top=ymax
         )
 
-    if xticks is not None:
-        ax.set_xticks(xticks)
-
     if yticks is not None:
         ax.set_yticks(yticks)
 
+    if y_nbins is not None:
+        ax.yaxis.set_major_locator(
+            MaxNLocator(nbins=y_nbins)
+        )
+
+    # =====================================================
+    # Grid
+    # =====================================================
+
     if grid:
         ax.grid(
-            axis="y",
-            alpha=0.25,
-            linewidth=0.7
+            axis="both",
+            linestyle="--",
+            alpha=0.35,
+            linewidth=0.8,
+            zorder=0
         )
+
+    else:
+        ax.grid(False)
+
+    # =====================================================
+    # Spines
+    # =====================================================
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
+    # Keep left/bottom axes clean
+    ax.spines["left"].set_linewidth(0.8)
+    ax.spines["bottom"].set_linewidth(0.8)
+
+    # =====================================================
+    # Tick appearance
+    # =====================================================
+
     ax.tick_params(
         axis="both",
         which="major",
-        labelsize=8
+        labelsize=9,
+        length=3,
+        width=0.7
     )
 
     return ax
